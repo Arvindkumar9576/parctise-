@@ -5,7 +5,7 @@ import { useState } from 'react'
 
 function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    console.log(isMobileMenuOpen);
+   
     
     return (
         <div className="sticky top-0 z-4 w-full bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#EBE8DF]">

@@ -9,14 +9,24 @@ import { Button } from "./ui/button";
 function FeaturedCarousel({ events }) {
 
     const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true }, [
-        Autoplay({ delay: 400, stopOnInteraction: true, stopOnMouseEnter: true }),
+        Autoplay({
+            delay: 2000,
+            stopOnInteraction: false,
+            stopOnMouseEnter: true,
+            rootNode: (emblaRoot) => emblaRoot.parentElement
+        }),
     ]);
 
-    const goToPrev = () => emblaApi?.scrollPrev()
-    const goToNext = () => emblaApi?.scrollNext()
+    const goToPrev = () => {
+        emblaApi?.scrollPrev();
+        emblaApi.plugins().autoplay.reset();
+    }
+    const goToNext = () => {
+        emblaApi?.scrollNext();
+        emblaApi.plugins().autoplay.reset();
+    }
     useEffect(() => {
         if (!emblaApi) return;
-        emblaApi.plugins().autoplay?.play();
     }, [emblaApi]);
     return (
         <div className="relative group">
@@ -137,9 +147,10 @@ function FeaturedCarousel({ events }) {
             >
                 <ChevronRight className="w-6 h-6" />
             </button>
+
+
         </div>
     );
 }
 
 export default FeaturedCarousel;
-

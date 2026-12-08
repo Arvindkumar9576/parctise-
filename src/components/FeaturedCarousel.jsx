@@ -156,6 +156,7 @@ function FeaturedCarousel({ events }) {
 
              <div className="absolute bottom-4 right-6 flex items-center gap-2 z-20">
         {events.map((_, i) => (
+            
           <button
             key={i}
             onClick={() => scrollTo(i)}
